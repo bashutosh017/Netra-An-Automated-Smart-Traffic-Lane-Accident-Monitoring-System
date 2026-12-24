@@ -1,0 +1,36 @@
+name: CI Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Ruff and Pytest
+        run: pip install ruff pytest
+
+      - name: Run Ruff lint check
+        run: ruff check .
+
+      - name: Run tests (skips gracefully if none exist yet)
+        run: |
+          if [ -d "tests" ] || ls test_*.py 1> /dev/null 2>&1; then
+            pytest -q
+          else
+            echo "No tests found yet — skipping pytest."
+          fi

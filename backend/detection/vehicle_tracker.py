@@ -1,6 +1,6 @@
-from collections import deque,defaultdict
 # from ultralytics import YOLO
 import math
+from collections import defaultdict, deque
 
 # model=YOLO("yolov8n.pt")
 
@@ -11,7 +11,7 @@ history=defaultdict(lambda:deque(maxlen=MAX_HISTORY))
 last_seen={}
 
 def ground_point(box):
-    left,top,right,bottom=box
+    left,_top,right,bottom=box
     x=(left+right)/2
     y=bottom
     return (x,y)

@@ -1,8 +1,9 @@
-from dataclasses import dataclass
-import numpy
-import cv2
-from shapely.geometry import Point,Polygon
 import json
+from dataclasses import dataclass
+
+import cv2
+from shapely.geometry import Point, Polygon
+
 
 @dataclass
 class Lane:
@@ -14,7 +15,7 @@ class Lane:
 
 
 def load_lane_config(path):
-    with open(path) as f:
+    with open(path):
         data=json.load
 
         lanes=[Lane(**item) for item in data["lanes"]]

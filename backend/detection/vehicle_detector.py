@@ -1,5 +1,6 @@
 # import cv2
 from ultralytics import YOLO
+
 # import numpy as np
 
 model=YOLO("yolov8n.pt")

@@ -1,5 +1,6 @@
+from collections import defaultdict, deque
+
 import cv2
-from collections import deque,defaultdict
 import numpy as np
 
 MIN_POINTS=5
@@ -26,7 +27,7 @@ def estimate_Speed(points,fps,transform):
     if len(points)<MIN_POINTS:
         return None
 
-    x1,y1,frame1=points[0]
+    x1,y1,_frame1=points[0]
     x2,y2,frame2=points[-1]
 
     start=to_Road_meters((x1,y1),transform)
